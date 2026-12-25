@@ -1,0 +1,41 @@
+//AACCDCSA JOB (AACS,SCH),CLAUD,CLASS=S,MSGCLASS=A                              
+//*UQ ALLOW                                                                     
+//* -----------------------------------------------------------------           
+//*              USUARIOS DO RACF - CONEXAO DE GROUP                            
+//* -----------------------------------------------------------------           
+//REPORT   EXEC PGM=ICETOOL                                                     
+//UNLOAD   DD DISP=SHR,DSN=AAB.S.RACF.FLATFILE(0)                                   
+//TEMP0001 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),                    
+//         UNIT=SYSDA                                                           
+//TEMP0002 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),                    
+//         UNIT=SYSDA                                                           
+//TEMP0003 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),                    
+//         UNIT=SYSDA                                                           
+//TOOLMSG  DD SYSOUT=*                                                          
+//PRINT    DD SYSOUT=*                                                          
+//DFSMSG   DD SYSOUT=*                                                          
+//SYSPRINT DD SYSOUT=*                                                          
+//SYSMSG   DD SYSOUT=*                                                          
+//SYSOUT   DD SYSOUT=*                                                          
+//SYSIN    DD *
+/*                                                                              
+//* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -               
+//TOOLIN   DD *                                                                 
+**********************************************************************          
+*                                                                    *          
+*                                                                    *          
+**********************************************************************          
+SORT    FROM(UNLOAD) TO(TEMP0001) USING(RACF)                                   
+DISPLAY FROM(TEMP0001) LIST(PRINT) -                                            
+        PAGE -                                                                  
+        TITLE('ICETOOL 01 ')-                                                   
+        DATE(YMD/) -                                                            
+        TIME(12:)  -                                                            
+        BLANK -                                                                 
+        ON(10,8,CH)    HEADER('USUARIOS') -                                     
+        ON(19,8,CH)    HEADER('CONEXAO DE GROUP')                               
+/*                                                                              
+//RACFCNTL DD *                                                                 
+ SORT    FIELDS=(10,8,CH,A)                                                     
+ INCLUDE COND=(5,4,CH,EQ,C'0203')
+ OPTION   VLSHRT
