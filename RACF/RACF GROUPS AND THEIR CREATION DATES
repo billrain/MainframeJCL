@@ -1,0 +1,42 @@
+//AACCDCSA JOB (AACS,SCH),CLAUD,CLASS=S,MSGCLASS=A
+//*UQ ALLOW
+//* -----------------------------------------------------------------
+//*              GRUPOS DO RACF E SUAS DATAS DE CRIACAO
+//* -----------------------------------------------------------------
+//REPORT   EXEC PGM=ICETOOL
+//RACFDATA DD DISP=SHR,DSN=AAB.S.RACF.FLATFILE(0)
+//TEMP0001 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),
+//         UNIT=SYSDA
+//TEMP0002 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),
+//         UNIT=SYSDA
+//TEMP0003 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),
+//         UNIT=SYSDA
+//TOOLMSG  DD SYSOUT=*
+//PRINT    DD SYSOUT=*
+//DFSMSG   DD SYSOUT=*
+//SYSPRINT DD SYSOUT=*
+//SYSMSG   DD SYSOUT=*
+//SYSOUT   DD SYSOUT=*
+//SYSIN    DD *
+/*
+//* -----------------------------------------------------------------
+//*                 FILTRANDO DO ARQUIVO DE UNLOAD
+//* -----------------------------------------------------------------
+//TOOLIN   DD *
+ COPY    FROM(RACFDATA) TO(TEMP0001) USING(RACF)
+ DISPLAY FROM(TEMP0001) LIST(PRINT) -
+         PAGE -
+         TITLE('GRUPOS DO RACF E SUAS DATAS DE CRIACAO') -
+         DATE(DMY/) -
+         TIME(12:)  -
+         BLANK      -
+         ON(10,8,CH)   HEADER('GROUP NAME') -
+         ON(28,10,CH)  HEADER('CREATED')    -
+         ON(62,50,CH)  HEADER('NOTES')
+/*
+//*------------------------------------------------------------------
+//RACFCNTL DD *
+ SORT FIELDS=(10,8,CH,A)
+ INCLUDE COND=(5,4,CH,EQ,C'0100')
+ OPTION VLSHRT
+/*
