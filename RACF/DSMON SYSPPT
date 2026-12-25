@@ -1,0 +1,10 @@
+//INEFE00A JOB (SIST,P-T),'CLAUDEMAR MARTINS',MSGCLASS=T,          
+//      CLASS=S,NOTIFY=&SYSUID,MSGLEVEL=(1,1),REGION=0M          
+//TSOINPUT   EXEC  PGM=ICHDSM00                                  
+//***************************************************************
+//* LISTS PROGRAMS THAT EXECUTE WITH PRIVILEGES                  
+//***************************************************************
+//SYSPRINT   DD    SYSOUT=*                                      
+//SYSUT2     DD    SYSOUT=*                                      
+//SYSIN      DD    *                                             
+FUNCTION SYSPPT
