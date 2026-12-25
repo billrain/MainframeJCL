@@ -1,0 +1,40 @@
+//AACCDCSA JOB (AACS,SCH),CLAUD,CLASS=B,MSGCLASS=A
+//*UQ ALLOW
+//* -----------------------------------------------------------------
+//*              GROUP PROFILES AND CONNECTED USERS
+//* -----------------------------------------------------------------
+//REPORT   EXEC PGM=ICETOOL
+//RACFDATA DD DISP=SHR,DSN=AAB.S.RACF.FLATFILE(0)
+//TEMP0001 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),
+//         UNIT=SYSDA
+//TEMP0002 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),
+//         UNIT=SYSDA
+//TEMP0003 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),
+//         UNIT=SYSDA
+//TOOLMSG  DD SYSOUT=*
+//PRINT    DD SYSOUT=*
+//DFSMSG   DD SYSOUT=*
+//SYSPRINT DD SYSOUT=*
+//SYSMSG   DD SYSOUT=*
+//SYSOUT   DD SYSOUT=*
+//SYSIN    DD *
+/*
+//* -----------------------------------------------------------------
+//*                 FILTRANDO DO ARQUIVO DE UNLOAD
+//* -----------------------------------------------------------------
+//TOOLIN   DD *
+ SORT    FROM(RACFDATA) TO(TEMP0001) USING(RACF)
+ DISPLAY FROM(TEMP0001) LIST(PRINT) -
+         PAGE       -
+         TITLE('GROUP PROFILES AND CONNECTED USERS') -
+         DATE(4MD/) -
+         TIME(24:)  -
+         BLANK      -
+         ON(10,8,CH) HEADER('GROUP PROFILE') -
+         ON(19,8,CH) HEADER('USERID')        -
+         ON(28,8,CH) HEADER('AUTHORITY')
+//RACFCNTL DD *
+ SORT FIELDS=(10,8,CH,A,19,8,CH,A)
+ INCLUDE COND=(5,4,CH,EQ,C'0102',AND,10,2,CH,EQ,C'IB')
+ OPTION VLSHRT
+/* 

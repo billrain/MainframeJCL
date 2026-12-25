@@ -1,0 +1,12 @@
+//AACCDCSA JOB (AACS,SCH),CLAUD,CLASS=S,MSGCLASS=A                              
+//*UQ ALLOW                                                               
+//* ------------------------------------------------------------------          
+//*                        GERANDO UM FLATFILE                            
+//* ------------------------------------------------------------------          
+//IRRDBU00 EXEC PGM=IRRDBU00,PARM=NOLOCKINPUT                                   
+//SYSPRINT DD SYSOUT=A                                                          
+//INDD1    DD DISP=SHR,DSN=SYS1.RACF.PRIM                                       
+//OUTDD    DD DSN=AAB.S.RACF.BACKUP(+1),                                        
+//         DISP=(NEW,CATLG,DELETE),                                             
+//         UNIT=SYSDA,SPACE=(CYL,(90,10)),VOL=SER=ADP301,                       
+//         DCB=(RECFM=FB,LRECL=4096,BLKSIZE=0)                                  

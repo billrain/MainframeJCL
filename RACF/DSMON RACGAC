@@ -1,0 +1,9 @@
+//AACCDCSA JOB (AACS,SCH),CLAUD,CLASS=S,MSGCLASS=A                              
+//*UQ ALLOW                                                                     
+//* -----------------------------------------------------------------           
+//* SHOWS THE GLOBAL ACCESS ENTITIES IN EFFECT                   
+//* -----------------------------------------------------------------           
+//SYSPRINT   DD    SYSOUT=*                                      
+//SYSUT2     DD    SYSOUT=*                                      
+//SYSIN      DD    *                                             
+FUNCTION RACGAC                                                  

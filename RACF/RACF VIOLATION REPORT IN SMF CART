@@ -1,0 +1,74 @@
+//AACCDCSA JOB (AACS,SCH),CLAUD,CLASS=S,MSGCLASS=A                              
+//*UQ ALLOW                                                                     
+//* -----------------------------------------------------------------           
+//*    EXTRAINDO DADOS DO SMF - 80 - RACF - RACF VIOLATION REPORT               
+//* -----------------------------------------------------------------           
+//         SET SMF=AAA.C.ACCOUNT.DIARIO.G3823V00                                
+//         SET CART=VC0018                                                      
+//* -----------------------------------------------------------------           
+//STEP01   EXEC PGM=IFASMFDP                                                    
+//SYSPRINT DD  SYSOUT=*                                                         
+//ADUPRINT DD  SYSOUT=*                                                         
+//* -----------------------------------------------------------------           
+//OUTDD    DD DSN=&&TEMP01,DISP=(NEW,PASS),                                     
+//         SPACE=(CYL,150),UNIT=SYSDA,                                          
+//         DCB=(DSORG=PS,RECFM=V,LRECL=5096)                                    
+//* -----------------------------------------------------------------           
+//SMFDATA  DD DISP=OLD,DSN=&SMF,                                                
+//         VOL=SER=&CART,UNIT=CVRT,                                             
+//         DCB=(LRECL=32760,RECFM=VBS,BLKSIZE=4096)                             
+//* -----------------------------------------------------------------
+//SMFOUT   DD DUMMY                                                             
+//SYSIN    DD *                                                                 
+     INDD(SMFDATA,OPTIONS(DUMP))                                                
+     OUTDD(SMFOUT,TYPE(80))                                                     
+     START(0000)                                                                
+     END(2400)                                                                  
+     ABEND(NORETRY)                                                             
+     USER2(IRRADU00)                                                            
+     USER3(IRRADU86)                                                            
+//* -----------------------------------------------------------------           
+//REPORT   EXEC PGM=ICETOOL                                                     
+//SMFDATA  DD DISP=SHR,DSN=&&TEMP01                                             
+//TEMP0001 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),                    
+//         UNIT=SYSDA                                                           
+//TEMP0002 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),                    
+//         UNIT=SYSDA                                                           
+//TEMP0003 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),                    
+//         UNIT=SYSDA                                                           
+//TOOLMSG  DD SYSOUT=*                                                          
+//PRINT    DD SYSOUT=* 
+//DFSMSG   DD SYSOUT=*                                                          
+//SYSPRINT DD SYSOUT=*                                                          
+//SYSMSG   DD SYSOUT=*                                                          
+//SYSOUT   DD SYSOUT=*                                                          
+//SYSIN    DD *                                                                 
+/*                                                                              
+//* - - - - - - - - - - - - - - - - - - - - - - - - - - - - -                   
+//TOOLIN   DD *                                                                 
+***********************************************************                     
+*                                                                               
+*                                                                               
+***********************************************************                     
+SORT    FROM(SMFDATA) TO(TEMP0001) USING(RACF)                                  
+DISPLAY FROM(TEMP0001) LIST(PRINT) -                                            
+        PAGE -                                                                  
+        TITLE('RACF VIOLATION REPORT')-                                         
+        DATE(DMY/) -                                                            
+        TIME(12:)  -                                                            
+        BLANK -                                                                 
+        ON(5,8,CH)      HEADER('EVENT TYPE') - 
+        ON(14,8,CH)     HEADER('EVENT QUALIFIER') -                             
+        ON(32,10,CH)    HEADER('DATE') -                                        
+        ON(23,8,CH)     HEADER('TIME') -                                        
+        ON(63,8,CH)     HEADER('USUARIO') -                                     
+        ON(286,30,CH)   HEADER('RESOURCE NAME') -                               
+        ON(605,30,CH)   HEADER('PROFILE NAME') -                                
+        ON(578,8,CH)    HEADER('RACF CLASS') -                                  
+        ON(542,8,CH)    HEADER('ACCESS AUTHORITY REQUESTED') -                  
+        ON(551,8,CH)    HEADER('ACCESS AUTHORITY GRANTED')                      
+/*                                                                              
+//RACFCNTL DD *                                                                 
+ SORT    FIELDS=(10,8,CH,A)                                                     
+ INCLUDE COND=(5,6,CH,EQ,C'ACCESS',AND,14,8,CH,EQ,C'INSAUTH')                   
+ OPTION   VLSHRT

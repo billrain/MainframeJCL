@@ -1,0 +1,42 @@
+//AACCDCSA JOB (AACS,SCH),CLAUD,CLASS=S,MSGCLASS=A                              
+//*UQ ALLOW                                                                     
+//* -----------------------------------------------------------------           
+//*         GRUPOS DE RACF - DATA DE CRIACAO/OWNER DO GRUPO
+//* -----------------------------------------------------------------
+//REPORT   EXEC PGM=ICETOOL                                  
+//UNLOAD   DD DISP=SHR,DSN=AAB.S.RACF.FLATFILE(0)       
+//TEMP0001 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)), 
+//         UNIT=SYSDA                                        
+//TEMP0002 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)), 
+//         UNIT=SYSDA                                        
+//TEMP0003 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)), 
+//         UNIT=SYSDA                                        
+//TOOLMSG  DD SYSOUT=*                                       
+//PRINT    DD SYSOUT=*                                       
+//DFSMSG   DD SYSOUT=*                                       
+//SYSPRINT DD SYSOUT=*                                       
+//SYSMSG   DD SYSOUT=*                                       
+//SYSOUT   DD SYSOUT=*                                       
+//SYSIN    DD *                                                       
+/*                                                                    
+//* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -     
+//TOOLIN   DD *                                                       
+**********************************************************************
+*                                                                    *
+*                                                                    *
+**********************************************************************
+SORT    FROM(UNLOAD) TO(TEMP0001) USING(RACF)                         
+DISPLAY FROM(TEMP0001) LIST(PRINT) -                                  
+        PAGE -                                                        
+        TITLE('ICETOOL 01 ')-                                         
+        DATE(YMD/) -                                                  
+        TIME(12:)  -                                                  
+        BLANK -                                                       
+        ON(10,8,CH)     HEADER('GRUPOS DE RACF') -                    
+        ON(28,10,CH)    HEADER('DATA DE CRIACAO') -                   
+        ON(39,8,CH)    HEADER('OWNER DO GRUPO')
+/*                                             
+//RACFCNTL DD *                                
+ SORT    FIELDS=(10,8,CH,A)                    
+ INCLUDE COND=(5,4,CH,EQ,C'0100')              
+ OPTION   VLSHRT                               

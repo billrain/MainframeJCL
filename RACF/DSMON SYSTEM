@@ -1,0 +1,8 @@
+//INEFE00A JOB (SIST,P-T),'CLAUDEMAR',MSGCLASS=T,          
+//      CLASS=S,NOTIFY=&SYSUID,MSGLEVEL=(1,1),REGION=0M          
+//TSOINPUT   EXEC  PGM=ICHDSM00                                  
+//***************************************************************
+//SYSPRINT   DD    SYSOUT=*                                      
+//SYSUT2     DD    SYSOUT=*                                      
+//SYSIN      DD    *                                             
+FUNCTION SYSTEM
