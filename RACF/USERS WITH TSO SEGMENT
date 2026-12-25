@@ -1,0 +1,44 @@
+//AACCDCSA JOB (AACS,SCH),CLAUD,CLASS=S,MSGCLASS=A
+//*UQ ALLOW
+//* -----------------------------------------------------------------
+//*                   USUARIOS COM O SEGMENTO TSO
+//* -----------------------------------------------------------------
+//REPORT   EXEC PGM=ICETOOL
+//RACFDATA DD DISP=SHR,DSN=AAB.S.RACF.FLATFILE(0)
+//TEMP0001 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),
+//         UNIT=SYSDA
+//TEMP0002 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),
+//         UNIT=SYSDA
+//TEMP0003 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),
+//         UNIT=SYSDA
+//TOOLMSG  DD SYSOUT=*
+//PRINT    DD SYSOUT=*
+//DFSMSG   DD SYSOUT=*
+//SYSPRINT DD SYSOUT=*
+//SYSMSG   DD SYSOUT=*
+//SYSOUT   DD SYSOUT=*
+//SYSIN    DD *
+/*
+//* -----------------------------------------------------------------
+//*                 FILTRANDO DO ARQUIVO DE UNLOAD
+//* -----------------------------------------------------------------
+//TOOLIN   DD *
+ SORT    FROM(RACFDATA) TO(TEMP0001) USING(TSOS)
+ DISPLAY FROM(TEMP0001) LIST(PRINT)            -
+         PAGE                                  -
+         TITLE('USERIDS WITH TSO SEGMENTS')    -
+         DATE(4MD/)                            -
+         TIME(24:)                             -
+         BLANK                                 -
+         ON(10,8,CH)   HEADER('USERID')        -
+         ON(19,12,CH)  HEADER('ACCT NUM')      -
+         ON(60,40,CH)  HEADER('COMMAND')       -
+         ON(154,8,CH)  HEADER('LOGON PROC')    -
+         ON(163,10,CH) HEADER('DEF REGION')    -
+         ON(176,10,CH) HEADER('MAX REGION')
+//*------------------------------------------------------------------
+//TSOSCNTL DD *
+ SORT    FIELDS=(10,44,CH,A)
+ INCLUDE COND=(5,4,CH,EQ,C'0220')
+ OPTION  VLSHRT
+/* 
