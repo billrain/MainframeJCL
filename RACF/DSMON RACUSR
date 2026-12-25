@@ -1,0 +1,11 @@
+//AACCDCSA JOB (AACS,SCH),CLAUD,CLASS=S,MSGCLASS=A                              
+//*UQ ALLOW                                                                     
+//* -----------------------------------------------------------------           
+//*      REPORTS RACF USERIDS WITH SPECIAL, OPERATIONS, AUDITOR,                
+//*      ROAUDIT, REVOKED AND OTHERS INFORMATION RELATED TO RRSF                
+//* -----------------------------------------------------------------           
+//TSOINPUT EXEC PGM=ICHDSM00                                                    
+//SYSPRINT DD SYSOUT=*                                                          
+//SYSUT2   DD SYSOUT=*                                                          
+//SYSIN    DD *                                                                 
+FUNCTION RACUSR
