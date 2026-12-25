@@ -1,0 +1,52 @@
+//AACCDCSA JOB (AACS,SCH),CLAUD,CLASS=S,MSGCLASS=A                              
+//*UQ ALLOW                                                                     
+//* -----------------------------------------------------------------           
+//*           USUARIOS COM DATA DA ULTIMA SENHA EM BRANCO/NULA                  
+//* -----------------------------------------------------------------           
+//REPORT   EXEC PGM=ICETOOL                                                     
+//RACFDATA DD DISP=SHR,DSN=AAB.S.RACF.FLATFILE(0)                               
+//TEMP0001 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),                    
+//         UNIT=SYSDA                                                           
+//TEMP0002 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),                    
+//         UNIT=SYSDA                                                           
+//TEMP0003 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),                    
+//         UNIT=SYSDA                                                           
+//TOOLMSG  DD SYSOUT=*                                                          
+//PRINT    DD SYSOUT=*                                                          
+//DFSMSG   DD SYSOUT=*                                                          
+//SYSPRINT DD SYSOUT=*                                                          
+//SYSMSG   DD SYSOUT=*                                                          
+//SYSOUT   DD SYSOUT=*                                                          
+//SYSIN    DD *
+/*                                                                              
+//* -----------------------------------------------------------------           
+//*                 FILTRANDO DO ARQUIVO DE UNLOAD                              
+//* -----------------------------------------------------------------           
+//TOOLIN   DD *                                                                 
+**********************************************************************          
+*                                                                    *          
+*                                                                    *          
+**********************************************************************          
+ COPY    FROM(RACFDATA) TO(TEMP0001) USING(RACF)                                
+ DISPLAY FROM(TEMP0001) LIST(PRINT)          -                                  
+         PAGE                                -                                  
+         TITLE('USUARIOS COM DATA DA ULTIMA SENHA EM BRANCO/NULA') -            
+         DATE(DMY/)                          -                                  
+         TIME(12:)                           -                                  
+         BLANK                               -                                  
+         ON(79,20,CH)  HEADER('USER NAME')   -                                  
+         ON(10,8,CH)   HEADER('USERID')      -                                  
+         ON(118,10,CH) HEADER('LAST ACCESS') -                                  
+         ON(19,10,CH)  HEADER('CREATED')     -
+         ON(19,10,CH)  HEADER('CREATED')     -                                  
+         ON(54,4,CH)   HEADER('REVOKED?')    -                                  
+         ON(100,8,CH)  HEADER('DEF. GROUP')                                     
+                                                                                
+/*                                                                              
+//*------------------------------------------------------------------           
+//RACFCNTL DD *                                                                 
+ SORT FIELDS=(118,10,CH,A,19,10,CH,A)                                           
+ INCLUDE COND=(5,4,CH,EQ,C'0200',AND,                                           
+               68,8,CH,EQ,C'        ')                                          
+ OPTION VLSHRT                                                                  
+/* 
