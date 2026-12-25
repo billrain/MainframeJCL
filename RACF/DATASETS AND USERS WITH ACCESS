@@ -1,0 +1,42 @@
+//AADPRACF JOB (AADP,CAD),RACF,CLASS=S,MSGCLASS=A                               
+//*UQ ALLOW                                                                     
+//* -----------------------------------------------------------------           
+//*       RACF - DATASETS E OS GRUPOS/USUARIOS QUE TEM ACESSO                   
+//* -----------------------------------------------------------------           
+//REPORT   EXEC PGM=ICETOOL                                                     
+//UNLOAD   DD DISP=SHR,DSN=AAB.S.RACF.FLATFILE(0)                               
+//TEMP0001 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),                    
+//         UNIT=SYSDA                                                           
+//TEMP0002 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),                    
+//         UNIT=SYSDA                                                           
+//TEMP0003 DD DISP=(NEW,DELETE,DELETE),SPACE=(0,(1000,350)),                    
+//         UNIT=SYSDA                                                           
+//TOOLMSG  DD SYSOUT=*                                                          
+//PRINT    DD SYSOUT=*                                                          
+//DFSMSG   DD SYSOUT=*                                                          
+//SYSPRINT DD SYSOUT=*                                                          
+//SYSMSG   DD SYSOUT=*                                                          
+//SYSOUT   DD SYSOUT=*                                                          
+//SYSIN    DD *
+/*                                                                              
+//* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -               
+//TOOLIN   DD *                                                                 
+**********************************************************************          
+*                                                                    *          
+*                                                                    *          
+**********************************************************************          
+SORT    FROM(UNLOAD) TO(TEMP0001) USING(RACF)                                   
+DISPLAY FROM(TEMP0001) LIST(PRINT) -                                            
+        PAGE -                                                                  
+        TITLE('DATASETS E OS USUARIOS QUE TEM ACESSO')-                         
+        DATE(DM4/) -                                                            
+        TIME(12:)  -                                                            
+        BLANK -                                                                 
+        ON(10,30,CH)    HEADER('NOME DA PROFILE DE DATASET') -                  
+        ON(62,8,CH)     HEADER('USUARIO OU GRUPO') -                            
+        ON(71,8,CH)     HEADER('ACESSO')                                        
+/*                                                                              
+//RACFCNTL DD *                                                                 
+ SORT    FIELDS=(10,8,CH,A)
+ INCLUDE COND=(5,4,CH,EQ,C'0404',AND,62,8,CH,EQ,C'##USER-ID##')                     
+ OPTION   VLSHRT 
