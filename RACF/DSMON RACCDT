@@ -1,0 +1,10 @@
+//AACCDCSA JOB (AACS,SCH),CLAUD,CLASS=S,MSGCLASS=A                              
+//*UQ ALLOW                                                                     
+//* -----------------------------------------------------------------           
+//*             LISTA INFORMACOES DAS CLASSES DO RACF                           
+//* -----------------------------------------------------------------           
+//TSOINPUT   EXEC  PGM=ICHDSM00                                                 
+//SYSPRINT   DD    SYSOUT=*                                                     
+//SYSUT2     DD    SYSOUT=*                                                     
+//SYSIN      DD    *                                                            
+FUNCTION RACCDT
